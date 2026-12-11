@@ -12,3 +12,9 @@
 # 系统与编辑器
 .DS_Store
 Thumbs.db
+
+# 仅供课程提交，避免把含个人信息的文件加入仓库
+/实验报告.pdf
+/实验报告-LaTeX源码/
+/实验报告-LaTeX源码.zip
+/DIP*.zip

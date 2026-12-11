@@ -8,7 +8,7 @@
 
 ## 1. 安装与启动
 
-完整解压提交包，双击源代码目录中唯一的 **`run_demo.bat`**。启动器会优先查找 `dip`，然后尝试项目的 `.venv`、已激活的环境、其他已登记的 Conda 环境和系统 Python。找到能导入网站后端的解释器后，会打印路径并启动网页。
+解压从 GitHub 下载的 ZIP 文件或克隆仓库后，双击源代码目录中唯一的 **`run_demo.bat`**。启动器会优先查找 `dip`，然后尝试项目的 `.venv`、已激活的环境、其他已登记的 Conda 环境和系统 Python。找到能导入网站后端的解释器后，会打印路径并启动网页。
 
 **自动查找失败时**，在启动窗口输入已登记的 Conda 环境名（例如 `dip`）、环境文件夹路径或 `python.exe` 完整路径。路径可以带引号。输入不正确时可以重试，直接回车退出。若自动选中的环境缺少所需模型依赖，可在源代码目录的命令提示符中运行 `run_demo.bat --select` 重新指定。
 
@@ -49,7 +49,7 @@ python launch_local.py
 
 ## 3. 启用行车模型测距
 
-提交包已包含 Grounding DINO、SAM2 和 ZoeDepth 的模型文件。`requirements.txt` 会安装 OpenCV、NumPy、Pillow 和 ONNX Runtime，其他模型依赖在该文件中以注释列出。使用第 1 节的 Python 3.10 环境时，可在关闭服务后执行以下 CPU 版安装命令：
+请先按[根目录说明](../README.md)下载 Grounding DINO、SAM2 和 ZoeDepth 的四个权重文件。`requirements.txt` 会安装 OpenCV、NumPy、Pillow 和 ONNX Runtime，其他模型依赖在该文件中以注释列出。使用第 1 节的 Python 3.10 环境时，可在关闭服务后执行以下 CPU 版安装命令：
 
 ```bat
 conda activate dip
@@ -58,19 +58,19 @@ python -m pip install transformers==4.45.2 timm
 run_demo.bat
 ```
 
-切换到“行车”后，页面可能自动选中 YOLO-World。要使用实验报告第 4.3 节中的模型组合，请手动确认 **目标检测选 Grounding DINO、实例分割选 SAM2、深度估计选 ZoeDepth**。首次加载模型时请等待处理完成。
+切换到“行车”后，页面可能自动选中 YOLO-World。要使用第 735 帧实验的模型组合，请手动确认 **目标检测选 Grounding DINO、实例分割选 SAM2、深度估计选 ZoeDepth**。首次加载模型时请等待处理完成。
 
 ### 行车结果对照
 
 | 来源 | 车速 | ZoeDepth 模型距离 | TTC | 页面提示 |
 | --- | ---: | ---: | ---: | --- |
 | 提交的 `demo视频.mp4`（约第 59 秒） | 60 km/h | 43.17 m | 2.59 s | 提醒 |
-| `实验报告.pdf` 第 4.3 节（视频第 735 帧） | 72 km/h | 45.24 m | 2.26 s | 警告 |
+| 行车视频第 735 帧 | 72 km/h | 45.24 m | 2.26 s | 警告 |
 | 内置样例 `samples/driving.jpg`（本机测试） | 72 km/h | 24.88 m | 1.24 s | 严重警告 |
 
-核对演示视频时，请看第一行。视频中的车速为 60 km/h，因此 TTC 约为 `43.17 ÷ (60 ÷ 3.6) = 2.59 秒`，页面显示黄色“提醒”。
+Demo 使用[视频预览图](train_set/01_source/preview.png)、YOLO-World、Grounded-SAM 和 ZoeDepth。核对演示视频时，请看第一行。视频中的车速为 60 km/h，因此 TTC 约为 `43.17 ÷ (60 ÷ 3.6) = 2.59 秒`，页面显示黄色“提醒”。
 
-在网页中选择内置行车样例、使用上面的模型组合并输入 72 km/h 时，请参考第三行。该结果来自本机 `dip` 环境（Python 3.8.20）。报告使用的[第 735 帧原图](train_set/02_detection/dino_tuned20/frames/frame_000735.jpg)可通过“上传本地图片”载入。输入画面会影响模型测距，车速也会影响 TTC 和预警等级。
+在网页中选择内置行车样例、使用上面的模型组合并输入 72 km/h 时，请参考第三行。该结果来自本机 `dip` 环境（Python 3.8.20）。实验使用的[第 735 帧原图](train_set/02_detection/dino_tuned20/frames/frame_000735.jpg)可通过“上传本地图片”载入。输入画面会影响模型测距，车速也会影响 TTC 和预警等级。
 
 ### 如何读懂预警结果
 
@@ -80,7 +80,7 @@ run_demo.bat
 
 行车模式直接显示针孔公式估算的几何距离，取消 30 m 上限。通用模式保留 0.05–30 m 范围。几何距离受目标高度、检测框和视场角影响。只有 Metric3D 或 ZoeDepth 返回有效的米制距离时，系统才使用目标掩膜内的有效深度中位数计算 TTC。传统深度和 Depth Anything V2 只表示相对远近，不能直接触发测距预警。
 
-假设前车静止，本车匀速行驶，`TTC（秒）= 模型距离（米）÷（车速（km/h）÷ 3.6）`。TTC 低于 1.5 秒为严重警告，1.5 至不足 2.5 秒为警告，2.5 至不足 4 秒为提醒，达到或超过 4 秒时不报警。网页未应用报告中的离线雷达校准参数。该功能仅用于课程演示。
+假设前车静止，本车匀速行驶，`TTC（秒）= 模型距离（米）÷（车速（km/h）÷ 3.6）`。TTC 低于 1.5 秒为严重警告，1.5 至不足 2.5 秒为警告，2.5 至不足 4 秒为提醒，达到或超过 4 秒时不报警。网页未应用离线雷达校准参数。该功能仅用于课程演示。
 
 ## 4. 文件与模型
 
@@ -96,13 +96,13 @@ run_demo.bat
 | `models/` | 模型权重、配置、第三方代码和模型说明 |
 | [train_set/results/](train_set/results/) | 红杯子、人物的传统处理结果及汇总指标 |
 | [train_set/](train_set/README.md) | 通用场景结果、调参原视频、雷达记录、选车结果及校准与验收数据 |
-| `weights/clip/ViT-B-32.pt` | YOLO-World 使用的 CLIP 文本编码器权重（约 354 MB），已随包提供 |
+| `weights/clip/ViT-B-32.pt` | YOLO-World 使用的 CLIP 文本编码器权重（约 354 MB），需单独下载 |
 | `requirements.txt`、`run_demo.bat` | 依赖清单与 Windows 启动入口 |
 | `generate_results.py` | 将红杯子和人物的处理结果导出到 `train_set/results/` |
 
-下表“随包文件”列中的路径均相对于 `models/`。随包提供的权重无需重复下载。
+下表路径均相对于 `models/`。请按[下载清单](../README.md)补齐所选模型的权重和依赖。
 
-| 模型 | 随包文件 | 额外说明 |
+| 模型 | 所需文件 | 额外说明 |
 | --- | --- | --- |
 | Grounding DINO、ZoeDepth | `gdino_tiny/`、`zoedepth/` | 保留各自的配置和权重，依赖见第 3 节 |
 | SAM2 | `sam2_tiny.encoder.onnx`、`sam2_tiny.decoder.onnx` | 两个文件缺一不可。Grounded-SAM 将文本检测器与 SAM2 组合使用 |
@@ -112,7 +112,7 @@ run_demo.bat
 
 ### 使用 YOLO-World（可选）
 
-提交包已包含 YOLO-World 检测权重和 CLIP 文本编码器权重。完成第 1 节的环境配置后，关闭服务，在“源代码”目录执行以下命令：
+请先下载 YOLO-World 检测权重和 CLIP 文本编码器权重。完成第 1 节的环境配置后，关闭服务，在“源代码”目录执行以下命令：
 
 ```bat
 conda activate dip
@@ -122,7 +122,7 @@ run_demo.bat
 
 首次安装 Python 依赖通常需要联网。安装完成后，在“行车”模式中将检测器切换为 YOLO-World。若要同时计算 TTC，请按第 3 节安装并选择 ZoeDepth，或使用已配置的 Metric3D。
 
-请保持 `weights/` 与 `models/` 同级。若仍提示下载 CLIP 权重，请检查 Ultralytics 的 `weights_dir` 设置，确认其指向本项目的 `weights/` 目录，且其下存在 `clip/ViT-B-32.pt`。其他权重来源见 [模型说明](models/README.md)。
+请保持 `weights/` 与 `models/` 同级。若仍提示下载 CLIP 权重，请检查 Ultralytics 的 `weights_dir` 设置，确认其指向本项目的 `weights/` 目录，且其下存在 `clip/ViT-B-32.pt`。其他权重来源见[根目录说明](../README.md)。
 
 ## 5. 查看与复算行车实验
 
@@ -139,7 +139,7 @@ python generate_results.py
 python generate_results.py --models --tag sam2_dav2
 ```
 
-第一条使用传统方法，第二条启用 SAM2 和 Depth Anything V2。脚本只处理红杯子和人物，会自动创建 `train_set/results/`，按样例保存 PNG 和 `metrics.json`，并生成汇总文件 `summary.json` 或 `summary_sam2_dav2.json`。重复运行相同标签会覆盖对应结果。
+第一条使用传统方法，第二条需要先补齐模型文件，启用 SAM2 和 Depth Anything V2。脚本只处理红杯子和人物，会自动创建 `train_set/results/`，按样例保存 PNG 和 `metrics.json`，并生成汇总文件 `summary.json` 或 `summary_sam2_dav2.json`。重复运行相同标签会覆盖对应结果。
 
 - **网页打不开**：确认终端仍在运行，并使用本地服务地址打开网页。如果启动器切换了端口，请使用新地址。
 - **模型选项变灰**：在当前网页地址下访问 `/api/models`，查看对应模型的 `reason`，在启动服务的同一环境中补齐依赖后重启。
