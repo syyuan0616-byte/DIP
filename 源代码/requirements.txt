@@ -1,0 +1,25 @@
+# 传统主线（必需）
+opencv-python>=4.8
+numpy>=1.24
+pillow>=10.0
+
+# ---- 可选：模型辅助，按需安装 ----
+# Python 3.8 环境请用：pip install "onnxruntime<1.18"
+# 1) SAM2 / Depth Anything V2（ONNX，纯 CPU，装了这个就能用这两个模型）
+onnxruntime>=1.17
+
+# 2) YOLO-World（开放词表检测，另需 CLIP 文本编码器与权重 weights/clip/ViT-B-32.pt）
+# ultralytics>=8.3
+# clip @ https://github.com/ultralytics/CLIP/archive/refs/heads/main.zip
+
+# 3) Grounding DINO / ZoeDepth（HuggingFace transformers 路线）
+# transformers==4.45.2
+# torch>=2.0        # CPU 版即可：pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# 4) Metric3D（torch + timm + 官方仓库）
+# timm
+# mmengine==0.10.4
+# mmcv-lite==2.0.1  # 只需要 Config 与 collect_env，不必编译完整 mmcv
+# matplotlib
+
+# 权重下载与目录结构见 models/README.md

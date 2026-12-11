@@ -1,0 +1,21 @@
+﻿原始帧号	图片	人工核对前车中心	候选框数	DINO选中框	分割后框	实际分割	人工复核结果	模型说明
+50	frame_000050.jpg	(586, 406)	13	[562, 387, 45, 37]	[565, 387, 42, 35]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+100	frame_000100.jpg	(595, 399)	12	[575, 379, 39, 34]	[574, 378, 39, 34]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+150	frame_000150.jpg	(621, 384)	12	[602, 367, 39, 33]	[603, 367, 37, 31]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+200	frame_000200.jpg	(596, 385)	26	[643, 373, 48, 38]	[650, 375, 29, 13]	sam2	有前车候选但选错	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+250	frame_000250.jpg		10	[0, 165, 1164, 707]	[0, 172, 1164, 634]	sam2	画面模糊，无法确认	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+300	frame_000300.jpg	(597, 386)	15	[681, 370, 95, 64]	[682, 372, 92, 61]	sam2	有前车候选但选错	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+350	frame_000350.jpg	(594, 399)	7	[578, 384, 33, 28]	[578, 382, 33, 30]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+400	frame_000400.jpg	(597, 388)	11	[580, 373, 33, 27]	[579, 368, 34, 32]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+450	frame_000450.jpg	(596, 359)	13	[576, 341, 35, 31]	[576, 340, 35, 32]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+500	frame_000500.jpg	(592, 379)	11	[572, 358, 40, 33]	[572, 358, 40, 33]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+550	frame_000550.jpg	(590, 395)	5	[568, 376, 42, 35]	[569, 377, 41, 34]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+600	frame_000600.jpg	(594, 395)	6	[570, 372, 47, 42]	[570, 374, 47, 39]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+650	frame_000650.jpg	(596, 394)	7	[538, 375, 28, 22]	[539, 375, 27, 22]	sam2	有前车候选但选错	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+700	frame_000700.jpg	(590, 403)	12	[319, 370, 96, 62]	[320, 371, 94, 61]	sam2	有前车候选但选错	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+750	frame_000750.jpg	(594, 418)	15	[567, 396, 52, 38]	[567, 401, 52, 33]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+800	frame_000800.jpg	(588, 416)	12	[567, 401, 44, 28]	[567, 397, 44, 30]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+850	frame_000850.jpg	(592, 396)	11	[569, 376, 44, 35]	[569, 383, 45, 29]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+900	frame_000900.jpg	(592, 396)	11	[571, 376, 43, 37]	[570, 379, 44, 32]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+950	frame_000950.jpg	(593, 397)	17	[571, 376, 43, 35]	[572, 379, 43, 32]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny
+1000	frame_001000.jpg	(594, 396)	14	[572, 374, 44, 37]	[573, 373, 43, 37]	sam2	选中前车	检测：Grounding DINO，类别：car / 分割：SAM2 tiny

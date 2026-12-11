@@ -1,0 +1,77 @@
+{
+  "prompt": {
+    "raw": "red cup",
+    "colors": [
+      "red"
+    ],
+    "category": "cup",
+    "category_cn": "杯子",
+    "attrs": {
+      "hat": false,
+      "on_table": false,
+      "left": false,
+      "right": false
+    },
+    "is_person": false
+  },
+  "bbox": [
+    398,
+    256,
+    315,
+    331
+  ],
+  "bbox_original": [
+    398,
+    256,
+    315,
+    331
+  ],
+  "confidence": 0.86,
+  "category": "cup",
+  "category_cn": "杯子",
+  "distance_m": 0.244,
+  "distance_model_m": null,
+  "distance_source": "geometric",
+  "scene": "general",
+  "speed_kmh": null,
+  "ttc_s": null,
+  "ttc_distance_m": null,
+  "ttc_source": null,
+  "risk": {
+    "level": "none",
+    "label": "",
+    "message": "",
+    "color": "gray"
+  },
+  "real_height_m": 0.11,
+  "fov_deg": 50.0,
+  "pixel_height": 331,
+  "focal_px": 733.4,
+  "horizon_y": 140,
+  "mask_area_px": 74479,
+  "hat_detected": false,
+  "model_status": {
+    "detector": "traditional",
+    "segmenter": "traditional",
+    "depth": "traditional"
+  },
+  "model_selection": {
+    "detector": "traditional",
+    "segmenter": "traditional",
+    "depth": "traditional"
+  },
+  "model_notes": [],
+  "timings_ms": {},
+  "depth_kind": null,
+  "detector_label": null,
+  "detection_candidates": [],
+  "selected_detection_bbox_original": null,
+  "use_models": false,
+  "traditional_bbox": [
+    398,
+    256,
+    315,
+    331
+  ],
+  "traditional_mask_area_px": 74479
+}

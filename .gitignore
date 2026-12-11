@@ -1,0 +1,14 @@
+# 超大模型权重与二进制文件
+源代码/models/*.onnx
+源代码/models/*.pth
+源代码/models/*.pt
+源代码/models/**/*.safetensors
+源代码/weights/
+
+# 第三方依赖压缩包与嵌套仓库
+源代码/models/_deps/clip.zip
+源代码/models/_deps/metric3d_repo/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db

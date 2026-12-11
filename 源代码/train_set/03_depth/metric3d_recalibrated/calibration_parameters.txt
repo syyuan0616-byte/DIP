@@ -1,0 +1,7 @@
+{
+  "camera_fx_native_px": 910,
+  "canonical_fx_px": 1000,
+  "proportional_fit_gain": 1.075364333715277,
+  "linear_fit_slope": 1.2758742554516052,
+  "linear_fit_offset_m": -6.603716077591416
+}

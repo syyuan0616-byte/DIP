@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>选题2 · 图像中的目标检测与距离感知</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">DIP</div>
+    <div>
+      <h1>图像中的目标检测与距离感知</h1>
+      <p>自然语言提示 → 目标检测 · 实例分割 · 深度图 · 距离估计</p>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- 左侧：输入区 -->
+  <aside class="panel input-panel">
+    <section class="block">
+      <h2>场景模式</h2>
+      <div class="segmented" id="sceneSwitch" role="group" aria-label="场景模式">
+        <button type="button" class="seg-btn active" data-scene="general">通用</button>
+        <button type="button" class="seg-btn" data-scene="driving">行车</button>
+      </div>
+      <label class="field driving-only" id="speedField" hidden>车速 (km/h，必填)
+        <input type="number" id="speed" step="1" min="1" max="300" placeholder="例如 60">
+      </label>
+      <p class="hint" id="sceneHint">通用场景：检测目标并估计距离。</p>
+    </section>
+
+    <section class="block">
+      <h2>① 输入图像</h2>
+      <div class="samples" id="samples"></div>
+      <div class="image-actions">
+        <label class="upload">
+          <input type="file" id="fileInput" accept="image/*">
+          <span>＋ 上传本地图片</span>
+        </label>
+        <button type="button" class="secondary" id="captureBtn">摄像头抓拍</button>
+      </div>
+      <div class="preview-wrap" id="inputPreview">
+        <video id="cameraPreview" playsinline muted aria-label="摄像头实时预览"></video>
+        <button type="button" class="camera-shutter" id="cameraShutter" aria-label="拍照" title="拍照" disabled></button>
+        <img id="preview" alt="输入预览">
+        <div class="preview-empty" id="previewEmpty">尚未选择图片<br><small>可使用示例图 / 上传 / 摄像头</small></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>② 自然语言描述</h2>
+      <input type="text" id="prompt" value="red cup" placeholder="例如：red cup / the person / 戴帽子的男生">
+      <div class="chips">
+        <button class="chip" data-prompt="red cup">red cup</button>
+        <button class="chip" data-prompt="the person">the person</button>
+        <button class="chip" data-prompt="green plant">green plant</button>
+        <button class="chip" data-prompt="person wearing a hat">戴帽子的男生</button>
+        <button class="chip" data-prompt="car">前车 car</button>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>③ 相机参数</h2>
+      <label class="field">垂直视场角 FOV：<b id="fovVal">50°</b>
+        <input type="range" id="fov" min="35" max="75" value="50">
+      </label>
+      <label class="field">目标实际高度 (m，留空自动)：
+        <input type="number" id="realHeight" step="0.01" min="0.02" placeholder="自动：杯子 0.11 m">
+      </label>
+      <p class="hint">距离公式：Z = f<sub>y</sub> · H<sub>real</sub> / h<sub>pixel</sub>，f<sub>y</sub> = H<sub>img</sub> / (2 tan(FOV/2))</p>
+    </section>
+
+    <section class="block">
+      <h2>④ 模型选择（可选 · 推荐模型）</h2>
+      <label class="field">目标检测
+        <select id="selDetector" class="model-select"></select>
+      </label>
+      <label class="field">实例分割
+        <select id="selSegmenter" class="model-select"></select>
+      </label>
+      <label class="field">单目深度
+        <select id="selDepth" class="model-select"></select>
+      </label>
+      <p class="hint" id="modelHint">正在检测模型状态…</p>
+      <p class="hint">默认全部为传统方法；选中模型后仅作辅助/对照，缺失或推理失败会自动回退传统并在状态栏说明。</p>
+    </section>
+
+    <button class="primary" id="runBtn">开始处理 →</button>
+    <div class="status" id="status">就绪</div>
+  </aside>
+
+  <!-- 右侧：输出区 -->
+  <section class="panel output-panel">
+    <div id="noLead" role="status" hidden>
+      <strong>未检测到有效前车</strong>
+      <p>本帧不计算距离和碰撞时间（TTC），不触发报警。</p>
+      <p id="noLeadReason"></p>
+    </div>
+    <div class="metrics" id="metrics">
+      <div class="metric"><span>目标类别</span><b id="mCategory">—</b></div>
+      <div class="metric"><span>置信度</span><b id="mConf">—</b></div>
+      <div class="metric"><span>目标距离（几何）</span><b id="mDist">—</b></div>
+      <div class="metric"><span>模型测距</span><b id="mDistModel">—</b></div>
+      <div class="metric driving-only" id="metricSpeed" hidden><span>车速</span><b id="mSpeed">—</b></div>
+      <div class="metric driving-only" id="metricTTC" hidden><span id="mTTCLabel">碰撞时间 TTC</span><b id="mTTC">—</b></div>
+      <div class="metric"><span>包围框 (x,y,w,h)</span><b id="mBBox">—</b></div>
+    </div>
+
+    <h2 class="section-title">最终输出</h2>
+    <div class="grid final-grid">
+      <figure class="card"><figcaption>① 目标检测 Bounding Box</figcaption><img id="outDetection"></figure>
+      <figure class="card"><figcaption>② 实例分割 Instance Mask</figcaption><img id="outSegmentation"></figure>
+      <figure class="card"><figcaption>③ 深度图 Depth Map</figcaption><img id="outDepth"></figure>
+      <figure class="card"><figcaption>④ 距离估计 Distance</figcaption><img id="outDistance"></figure>
+    </div>
+
+    <h2 class="section-title">关键中间结果（可解释性）</h2>
+    <div class="grid mid-grid">
+      <figure class="card"><figcaption>颜色阈值掩膜</figcaption><img id="outColorMask"></figure>
+      <figure class="card"><figcaption>Canny 边缘</figcaption><img id="outEdges"></figure>
+      <figure class="card"><figcaption>GrabCut 实例掩膜</figcaption><img id="outGrabcut"></figure>
+      <figure class="card"><figcaption>Hough 地平线检测</figcaption><img id="outHorizon"></figure>
+      <figure class="card"><figcaption>透视深度底图</figcaption><img id="outDepthBase"></figure>
+    </div>
+
+    <h2 class="section-title" id="modelCompareTitle" style="display:none">模型对比（传统 vs 所选模型）</h2>
+    <div class="grid mid-grid" id="modelCompare" style="display:none">
+      <figure class="card"><figcaption>传统 GrabCut 掩膜</figcaption><img id="outTraditionalMask"></figure>
+      <figure class="card"><figcaption id="capDepthModel">模型深度图</figcaption><img id="outDepthModel"></figure>
+    </div>
+    <p class="hint" id="modelNotes" style="display:none"></p>
+
+    <div class="formula">
+      <b>方法链路：</b>双边滤波 → HSV/YCrCb 颜色分割 → 形态学去噪 → 连通域筛选 → GrabCut 图割精分割 →
+      Hough 直线估计地平线 → 透视/纹理单目深度图 → 针孔成像模型距离估计
+    </div>
+  </section>
+</main>
+
+<div class="risk-flash" id="riskFlash" aria-hidden="true"></div>
+<div class="risk-modal" id="riskModal" hidden>
+  <div class="risk-card" id="riskCard" role="dialog" aria-modal="true" aria-labelledby="riskTitle">
+    <div class="risk-badge" id="riskBadge">!</div>
+    <h3 id="riskTitle">提醒</h3>
+    <p id="riskMsg">请保持车距</p>
+    <div class="risk-facts">
+      <div><span id="riskDistLabel">目标距离</span><b id="riskDist">—</b></div>
+      <div><span>车速</span><b id="riskSpeed">—</b></div>
+      <div><span>碰撞时间</span><b id="riskTTC">—</b></div>
+    </div>
+    <button type="button" class="primary" id="riskClose">知道了</button>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
