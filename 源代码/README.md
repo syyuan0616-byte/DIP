@@ -64,7 +64,7 @@ run_demo.bat
 
 | 来源 | 车速 | ZoeDepth 模型距离 | TTC | 页面提示 |
 | --- | ---: | ---: | ---: | --- |
-| 提交的 `demo视频.mp4`（约第 59 秒） | 60 km/h | 43.17 m | 2.59 s | 提醒 |
+| 仓库中的 `demo视频.mp4`（约第 59 秒） | 60 km/h | 43.17 m | 2.59 s | 提醒 |
 | 行车视频第 735 帧 | 72 km/h | 45.24 m | 2.26 s | 警告 |
 | 内置样例 `samples/driving.jpg`（本机测试） | 72 km/h | 24.88 m | 1.24 s | 严重警告 |
 
@@ -126,13 +126,13 @@ run_demo.bat
 
 ## 5. 查看与复算行车实验
 
-**直接查看**：[三种深度模型分段误差对比表](train_set/03_depth/zoedepth_recalibrated/model_comparison.tsv) 已随包提供，可用 Excel 打开。逐帧输入与雷达记录见 [37 帧配对索引](train_set/03_depth/frame_index.tsv)，原始视频与选车过程见 [train_set 资料说明](train_set/README.md)。
+**直接查看**：[三种深度模型分段误差对比表](train_set/03_depth/zoedepth_recalibrated/model_comparison.tsv) 可用 Excel 打开。逐帧输入与雷达记录见 [37 帧配对索引](train_set/03_depth/frame_index.tsv)，原始视频与选车过程见 [train_set 资料说明](train_set/README.md)。
 
 **重新计算**：在已安装基础依赖的环境中，从源代码目录执行 `python train_set/05_scripts/run_all.py`。程序会重新抽帧、核对雷达记录，并使用归档的模型观测值拟合参数。运行后才会生成 `train_set/rerun/model_comparison.tsv`。重新运行模型的步骤见[实验脚本说明](train_set/05_scripts/README.md)。
 
 ## 6. 批量导出与排查
 
-随包提供 [红杯子结果](train_set/results/red_cup/)、[人物结果](train_set/results/person/) 和 [汇总指标](train_set/results/summary.json)。每个场景目录含输入图、处理过程图、最终结果及 `metrics.json`。如需重新生成，请在源代码目录执行以下命令，无需启动网页。
+仓库提供 [红杯子结果](train_set/results/red_cup/)、[人物结果](train_set/results/person/) 和 [汇总指标](train_set/results/summary.json)。每个场景目录含输入图、处理过程图、最终结果及 `metrics.json`。如需重新生成，请在源代码目录执行以下命令，无需启动网页。
 
 ```bat
 python generate_results.py

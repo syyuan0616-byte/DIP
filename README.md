@@ -26,7 +26,7 @@ run_demo.bat
 
 ## 未上传的模型文件与下载位置
 
-本地运行环境中的 **8 个模型权重文件和 Metric3D 网络源码** 未上传到 GitHub。无需一次下载所有文件。**只复现第 735 帧的行车实验时，下载下表前四项即可**，再按[模型依赖说明](源代码/models/README.md)安装对应的 Python 库。其他模型可按需补充。
+仓库未收录 **8 个模型权重文件和 Metric3D 网络源码**。无需一次下载所有文件。**只复现第 735 帧的行车实验时，下载下表前四项即可**，再按[模型依赖说明](源代码/models/README.md)安装对应的 Python 库。其他模型可按需补充。
 
 所有保存路径均相对于 `源代码/`。例如，ZoeDepth 的完整相对路径是 `源代码/models/zoedepth/model.safetensors`。请按表中最后一列保存，没有对应目录时先创建。Hugging Face 链接打开后，请点击文件页的下载按钮。
 
@@ -47,9 +47,7 @@ run_demo.bat
 - `models/_deps/clip.zip` 是原始压缩包。[解压后的 CLIP 源码](源代码/models/_deps/CLIP-main/) 已上传，无需再下载该压缩包。安装产生的 `clip.egg-info/` 也无需手动补齐。
 - Grounded-SAM 组合使用文本检测器与 SAM2，无需另找同名权重。Metric3D 需要同时补齐权重及网络源码，首次运行时请确保源码目录可写。
 
-### 使用课程精简 ZIP 时
-
-精简 ZIP 省略了配置和第三方源码。请先从仓库复制整个 [源代码/models/](源代码/models/) 目录，包括 [Grounding DINO 配置和分词文件](源代码/models/gdino_tiny/)、[ZoeDepth 配置](源代码/models/zoedepth/) 及 [CLIP 源码](源代码/models/_deps/CLIP-main/)，再按上表添加所需权重。直接使用 GitHub 仓库中的代码时，这些配置已经就位。
+仓库已提供 [Grounding DINO 配置和分词文件](源代码/models/gdino_tiny/)、[ZoeDepth 配置](源代码/models/zoedepth/) 和 [CLIP 源码](源代码/models/_deps/CLIP-main/)。下载模型权重后按上表放置即可。
 
 ## 如何核对实验结果
 

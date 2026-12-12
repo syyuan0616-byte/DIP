@@ -8,10 +8,6 @@
 
 从源代码目录运行 `python generate_results.py` 可重新生成 `train_set/results/` 下的默认结果。若要保留原结果，请使用新标签，例如 `python generate_results.py --tag check`。
 
-## 05_scripts · 行车实验复算入口
-
-从源代码目录执行 `python train_set/05_scripts/run_all.py` 即可复算。模型重推、单帧测试和各脚本说明见[实验脚本说明](05_scripts/README.md)。默认复算结果写入 `rerun/`，完整推理结果写入 `rerun_models/`。
-
 ## 快速核对
 
 - [报告第 4.3 节的第 735 帧原图](02_detection/dino_tuned20/frames/frame_000735.jpg) · [该帧选车结果](02_detection/dino_tuned20/boxed/frame_000735.jpg)。在行车模式上传原图，设车速为 72 km/h，选择 Grounding DINO、SAM2 和 ZoeDepth。报告中的模型距离为 45.24 m，TTC 为 2.26 s。这张图来自选车实验，不属于下列 37 帧。
@@ -55,3 +51,15 @@
 - `recal_selected*.jpg`、`recal_points.json` 保存最终抽帧的局部拼图和人工核对的前车中心。
 - `depth_recal_raw.json`、`depth_recal_manual.json`、`metric3d_records.json` 和 `zoedepth_records.json` 保存拟合前的观测与模型输出。
 - 其余 JSON、拼图及复核草表用于追溯早期实验。正式统计以各轮复核表和分段验收表为准。
+
+
+## 05_scripts · 行车实验复算脚本
+
+[05_scripts/](05_scripts/) 包含视频抽帧、雷达配对、选车复核及三种深度模型的标定和误差汇总脚本。从仓库的 `源代码/` 目录运行。
+
+| 命令 | 用途 | 输出位置 |
+| --- | --- | --- |
+| `python train_set/05_scripts/run_all.py` | 重新抽取 37 帧、核对雷达配对，并用归档的模型观测值复算，无需安装模型权重 | `train_set/rerun/` |
+| `python train_set/05_scripts/run_all.py --reinfer` | 重新运行模型并复算，需先补齐模型文件与依赖 | `train_set/rerun_models/` |
+
+命令所需依赖、输出表和单帧测试方法见[实验脚本说明](05_scripts/README.md)。

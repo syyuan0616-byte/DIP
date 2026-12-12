@@ -16,7 +16,7 @@ python train_set/05_scripts/run_all.py
 | --- | --- |
 | `extract_frames.py` | 按 frame_index.tsv 从第 0 帧顺序解码，输出 frames/calibration 和 frames/validation，检查时间戳与归档 JPEG |
 | `radar_matching.py` | 读取原始 CAN 数组，按时间差、横向位置和前向距离筛选，导出 radar_candidates.json、radar_pairs.tsv |
-| compare_yolo.py | 同一批 20 帧调整前后的选车、配对和误差对比，见 detection/yolo_comparison.tsv |
+| `compare_yolo.py` | 同一批 20 帧调整前后的选车、配对和误差对比，见 detection/yolo_comparison.tsv |
 | `detection_evaluation.py` | 从历史候选与人工中心重算三轮选车结果，并在 DINO 基线候选上比较五种车道宽度，见 detection/lane_sweep.tsv |
 | `depth_anything_calibration.py` | 拟合逆深度和车框宽度融合方案，保留原校准作为对照 |
 | `metric3d_calibration.py` | 使用焦距修正后的中心距离拟合比例和线性参数 |
